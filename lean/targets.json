@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-233237-956A-SongCosineMinimalPolynomialLeadingTerm",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, let $P_n(X)$ be the monic minimal polynomial over $\\mathbb{Q}$ of $2\\cos(2\\pi/n)$, and let $a(n,j)=[X^j]P_n(X)$ be its coefficient array. For every odd integer $n>1$, set\n$$d=\\frac{\\varphi(n)}{2},\\qquad m=\\frac{n}{\\operatorname{rad}(n)},\\qquad \\varepsilon=(-1)^{\\omega(n)},\\qquad F_n(X)=\\frac{P_{2n}(X)-P_n(X)}{2}.$$\nProve that the highest-degree term of $F_n$ is $\\varepsilon X^{d-m}$, meaning\n$$F_n\\ne 0,\\qquad \\deg F_n=d-m,\\qquad \\operatorname{lc}(F_n)=\\varepsilon.$$\nProve also the coefficient consequences stated in the conjecture. For each odd natural number $k<m$,\n$$a(n,d-k)=a(2n,d-k)=0,$$\nand\n$$a(n,d-m)=-\\varepsilon,\\qquad a(2n,d-m)=\\varepsilon.$$",
+          "title": "Song's leading term conjecture for odd and doubled cosine minimal polynomials",
+          "value": "This determines the first nonzero odd-offset coefficient of the cosine minimal polynomials at an odd conductor and its double, including conductors with repeated prime factors. It proves the exact degree and leading coefficient of their half-difference together with every coefficient consequence in Song's conjecture."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，令 $P_n(X)$ 为 $2\\cos(2\\pi/n)$ 在 $\\mathbb{Q}$ 上的首一最小多项式，记其系数表为 $a(n,j)=[X^j]P_n(X)$。对任意奇数 $n>1$，令\n$$d=\\frac{\\varphi(n)}{2},\\qquad m=\\frac{n}{\\operatorname{rad}(n)},\\qquad \\varepsilon=(-1)^{\\omega(n)},\\qquad F_n(X)=\\frac{P_{2n}(X)-P_n(X)}{2}.$$\n证明 $F_n$ 的最高次项为 $\\varepsilon X^{d-m}$，即\n$$F_n\\ne 0,\\qquad \\deg F_n=d-m,\\qquad \\operatorname{lc}(F_n)=\\varepsilon.$$\n并证明原猜想所述的系数推论。对每个满足 $k<m$ 的奇自然数 $k$，有\n$$a(n,d-k)=a(2n,d-k)=0,$$\n且\n$$a(n,d-m)=-\\varepsilon,\\qquad a(2n,d-m)=\\varepsilon.$$",
+          "title": "Jianing Song 关于奇数与二倍指标余弦最小多项式之差的首项猜想",
+          "value": "这一命题确定奇数指标及其二倍指标的余弦最小多项式中首个非零的奇偏移系数，涵盖含重复素因子的指标。它给出两多项式之差的一半的精确次数与首项系数，并包含原猜想中全部系数推论。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jianing Song"
+        ],
+        "locator": "A232624, COMMENTS, conjecture signed Jianing Song, July 11, 2019, including its coefficient consequences. FORMULA, first line.",
+        "path": "README.md",
+        "prior_credit": "Jianing Song proposed the conjecture and coefficient consequences in 2019. Wolfdieter Lang authored the OEIS sequence entry. The Trureturing project subsequently proved the full statement in its formalization SongA232624LeadingTerm.result.",
+        "revision": "626bd35680c3ad5ee4e1e67f6af788e4abffe231",
+        "sha256": "0f6ab6768540984ae425edd9411057e322fe988c3a39d67baa458ea90ef048b6"
+      },
+      "state": "preparing",
+      "target_digest": "1c9f5d91f9b6c1064920a77b40db598a828e2a095a61f4b9ca2af9202989e3fb"
+    }
+  }
 }
