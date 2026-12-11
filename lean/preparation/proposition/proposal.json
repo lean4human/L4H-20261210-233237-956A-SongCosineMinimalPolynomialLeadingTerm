@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, let $P_n(X)$ be the monic minimal polynomial over $\\mathbb{Q}$ of $2\\cos(2\\pi/n)$, and let $a(n,j)=[X^j]P_n(X)$ be its coefficient array.",
+      "id": "cosine-polynomials",
+      "lean_fragment": "    let P : ℕ → Polynomial ℚ := fun j =>\n      minpoly ℚ ((2 : ℝ) * Real.cos (2 * Real.pi / (j : ℝ)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every odd integer $n>1$, set",
+      "id": "odd-conductors",
+      "lean_fragment": "  ∀ n : ℕ, Odd n → 1 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$d=\\frac{\\varphi(n)}{2},\\qquad m=\\frac{n}{\\operatorname{rad}(n)},\\qquad \\varepsilon=(-1)^{\\omega(n)},\\qquad F_n(X)=\\frac{P_{2n}(X)-P_n(X)}{2}.$$",
+      "id": "parameters-and-half-difference",
+      "lean_fragment": "    let d : ℕ := n.totient / 2\n    let m : ℕ := n / UniqueFactorizationMonoid.radical n\n    let ε : ℚ := (-1 : ℚ) ^ ArithmeticFunction.cardDistinctFactors n\n    let F : Polynomial ℚ := (1 / 2 : ℚ) • (P (2 * n) - P n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that the highest-degree term of $F_n$ is $\\varepsilon X^{d-m}$, meaning\n$$F_n\\ne 0,\\qquad \\deg F_n=d-m,\\qquad \\operatorname{lc}(F_n)=\\varepsilon.$$",
+      "id": "leading-term",
+      "lean_fragment": "    F ≠ 0 ∧\n      F.natDegree = d - m ∧\n      F.leadingCoeff = ε ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove also the coefficient consequences stated in the conjecture. For each odd natural number $k<m$,\n$$a(n,d-k)=a(2n,d-k)=0,$$",
+      "id": "earlier-odd-offsets",
+      "lean_fragment": "      (∀ k : ℕ, Odd k → k < m →\n        (P n).coeff (d - k) = 0 ∧ (P (2 * n)).coeff (d - k) = 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$a(n,d-m)=-\\varepsilon,\\qquad a(2n,d-m)=\\varepsilon.$$",
+      "id": "first-odd-offset",
+      "lean_fragment": "      (P n).coeff (d - m) = -ε ∧ (P (2 * n)).coeff (d - m) = ε",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-626bd35680c3ad5ee4e1e67f6af788e4abffe231",
+  "reading": {
+    "en": {
+      "contribution": "The statement determines the exact degree and sign of the leading term for every odd conductor greater than one, including conductors with repeated prime factors. The radical quotient gives the first odd offset with nonzero coefficients. Both coefficients vanish at each smaller odd offset, and the two first nonzero coefficients have prescribed opposite signs.",
+      "credit": "Jianing Song proposed the conjecture and stated its coefficient consequences in his July 2019 comment. Wolfdieter Lang authored the encyclopedia entry and coefficient table. The Trureturing project subsequently supplied the complete formal proof.",
+      "motivation": "Jianing Song compared the monic minimal polynomials at an odd conductor and at its double. At each conductor he divided a full turn by the conductor and took twice the cosine of that angle. He asked for the highest-degree term after subtracting the original polynomial from the doubled-conductor polynomial and dividing by two.",
+      "statement": "For each positive integer $n$, let $P_n(X)$ be the monic minimal polynomial over $\\mathbb{Q}$ of $2\\cos(2\\pi/n)$, and let $a(n,j)=[X^j]P_n(X)$ be its coefficient array. For every odd integer $n>1$, set\n$$d=\\frac{\\varphi(n)}{2},\\qquad m=\\frac{n}{\\operatorname{rad}(n)},\\qquad \\varepsilon=(-1)^{\\omega(n)},\\qquad F_n(X)=\\frac{P_{2n}(X)-P_n(X)}{2}.$$\nProve that the highest-degree term of $F_n$ is $\\varepsilon X^{d-m}$, meaning\n$$F_n\\ne 0,\\qquad \\deg F_n=d-m,\\qquad \\operatorname{lc}(F_n)=\\varepsilon.$$\nProve also the coefficient consequences stated in the conjecture. For each odd natural number $k<m$,\n$$a(n,d-k)=a(2n,d-k)=0,$$\nand\n$$a(n,d-m)=-\\varepsilon,\\qquad a(2n,d-m)=\\varepsilon.$$",
+      "title": "Song's leading term conjecture for odd and doubled cosine minimal polynomials"
+    },
+    "zh": {
+      "contribution": "命题给出每个大于一的奇数指标对应半差的精确次数和首项系数，涵盖含重复素因子的指标。指标除以其互异素因子的乘积给出首个非零系数的奇数偏移。两个多项式在此前各奇数偏移的系数均为零，并在该偏移处取规定的相反符号。",
+      "credit": "Jianing Song 于二零一九年七月在评论中提出猜想并列出系数推论。Wolfdieter Lang 编写了整数数列在线百科全书的条目及系数表。Trureturing 项目随后给出了完整的形式化证明。",
+      "motivation": "Jianing Song 研究把一整周的角度分别除以奇数指标与其二倍指标后，取余弦值的两倍所得到的首一最小多项式。他问的是用二倍指标的多项式减去原指标的多项式，再除以二所得多项式的最高次项。",
+      "statement": "对每个正整数 $n$，令 $P_n(X)$ 为 $2\\cos(2\\pi/n)$ 在 $\\mathbb{Q}$ 上的首一最小多项式，记其系数表为 $a(n,j)=[X^j]P_n(X)$。对任意奇数 $n>1$，令\n$$d=\\frac{\\varphi(n)}{2},\\qquad m=\\frac{n}{\\operatorname{rad}(n)},\\qquad \\varepsilon=(-1)^{\\omega(n)},\\qquad F_n(X)=\\frac{P_{2n}(X)-P_n(X)}{2}.$$\n证明 $F_n$ 的最高次项为 $\\varepsilon X^{d-m}$，即\n$$F_n\\ne 0,\\qquad \\deg F_n=d-m,\\qquad \\operatorname{lc}(F_n)=\\varepsilon.$$\n并证明原猜想所述的系数推论。对每个满足 $k<m$ 的奇自然数 $k$，有\n$$a(n,d-k)=a(2n,d-k)=0,$$\n且\n$$a(n,d-m)=-\\varepsilon,\\qquad a(2n,d-m)=\\varepsilon.$$",
+      "title": "Jianing Song 关于奇数与二倍指标余弦最小多项式之差的首项猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-233237-956A-SongCosineMinimalPolynomialLeadingTerm",
+  "review_scope": {
+    "boundary_cases": "Conductor three gives a constant half-difference. Squarefree inputs give gap one and an empty earlier range. Conductors with repeated prime factors remain in scope.",
+    "correspondence": {
+      "conclusion": "The half-difference has the prescribed nonzero leading term. The two arrays vanish at every earlier odd offset and have the prescribed opposite signs at the gap.",
+      "correspondence": "The nonzero natural-degree and leading-coefficient assertion describes the same highest term as the source. Coefficient extraction uses the common degree and the same indices and signs as the dated comment.",
+      "definitions": "The target forms rational monic minimal polynomials of twice the real cosine at the two conductors. Totient, squarefree radical, distinct-prime count and coefficient extraction give the source parameters and array.",
+      "hypotheses": "The only hypothesis on the conductor is that it is an odd natural number greater than one. The vanishing conclusion requires odd natural offsets strictly below the radical quotient.",
+      "reviewer": "site-review-w6UtJpZFMSc6nj8vd1S5yeooaCbghQgY9FO5YfqDZ7Q",
+      "scope": "The target covers the full conjecture and its coefficient consequences. In the source the consequences follow from the leading-term assertion using coefficient reflection. Gary W. Adamson’s separately signed conjecture concerns parity of negative roots and a divisibility class.",
+      "source_statement": "The original question is Jianing Song’s conjecture in the July 11, 2019 comment of OEIS A232624, with its coefficient consequences and the coefficient array defined in the first FORMULA line."
+    },
+    "dependencies": "The target uses Mathlib. The pinned Trureturing proof establishes the common degree and the gap bounds and gives every leading-term and coefficient conclusion under the same guards.",
+    "domains": "Conductors and offsets are natural numbers, the cosine is real, and the minimal polynomials and their half-difference have rational coefficients.",
+    "nonvacuity": "Conductors three and nine satisfy the guards. At nine the radical quotient is three, so the guarded vanishing clause includes offset one.",
+    "preparer": "site-publication-626bd35680c3ad5ee4e1e67f6af788e4abffe231",
+    "reviewer": "site-review-w6UtJpZFMSc6nj8vd1S5yeooaCbghQgY9FO5YfqDZ7Q",
+    "source_sha256": "0f6ab6768540984ae425edd9411057e322fe988c3a39d67baa458ea90ef048b6",
+    "target_digest": "1c9f5d91f9b6c1064920a77b40db598a828e2a095a61f4b9ca2af9202989e3fb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jianing Song"
+    ],
+    "locator": "A232624, COMMENTS, conjecture signed Jianing Song, July 11, 2019, including its coefficient consequences. FORMULA, first line.",
+    "path": "README.md",
+    "prior_credit": "Jianing Song proposed the conjecture and coefficient consequences in 2019. Wolfdieter Lang authored the OEIS sequence entry. The Trureturing project subsequently proved the full statement in its formalization SongA232624LeadingTerm.result.",
+    "revision": "626bd35680c3ad5ee4e1e67f6af788e4abffe231",
+    "sha256": "0f6ab6768540984ae425edd9411057e322fe988c3a39d67baa458ea90ef048b6"
+  },
+  "source_digest": "0f6ab6768540984ae425edd9411057e322fe988c3a39d67baa458ea90ef048b6",
+  "sources": {
+    "README.md": {
+      "sha256": "0f6ab6768540984ae425edd9411057e322fe988c3a39d67baa458ea90ef048b6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, Odd n → 1 < n →\n    let P : ℕ → Polynomial ℚ := fun j =>\n      minpoly ℚ ((2 : ℝ) * Real.cos (2 * Real.pi / (j : ℝ)))\n    let d : ℕ := n.totient / 2\n    let m : ℕ := n / UniqueFactorizationMonoid.radical n\n    let ε : ℚ := (-1 : ℚ) ^ ArithmeticFunction.cardDistinctFactors n\n    let F : Polynomial ℚ := (1 / 2 : ℚ) • (P (2 * n) - P n)\n    F ≠ 0 ∧\n      F.natDegree = d - m ∧\n      F.leadingCoeff = ε ∧\n      (∀ k : ℕ, Odd k → k < m →\n        (P n).coeff (d - k) = 0 ∧ (P (2 * n)).coeff (d - k) = 0) ∧\n      (P n).coeff (d - m) = -ε ∧ (P (2 * n)).coeff (d - m) = ε\n",
+    "state": "preparing",
+    "target_digest": "1c9f5d91f9b6c1064920a77b40db598a828e2a095a61f4b9ca2af9202989e3fb"
+  },
+  "target_id": "proposition"
+}

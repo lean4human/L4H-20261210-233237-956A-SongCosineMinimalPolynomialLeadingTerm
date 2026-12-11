@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The source lists coefficient indices from zero to the degree and gives degree one at conductors one and two. Both conductors used by the guarded target exceed two, and every stated index lies within the common degree.",
+      "clause": "cosine-polynomials",
+      "conclusion": "Both families of coefficients refer to the same rational polynomial construction at their respective conductors.",
+      "definitions": "The local polynomial is the rational minimal polynomial of twice the real cosine of two pi divided by the conductor. Polynomial coefficient extraction gives the array.",
+      "dependencies": "The frozen target uses Mathlib minimal polynomials and coefficients. The pinned degree bridge supplies monicity and the degree in the pertinent range.",
+      "hypotheses": "The guarded claim evaluates the local polynomial at the admitted conductor and at its double, both positive.",
+      "nonvacuity": "Conductor three is included and gives degree-one minimal polynomials at conductors three and six.",
+      "quantifiers": "The source defines a row for each positive conductor and takes coefficients at natural indices starting at zero.",
+      "scope_and_credit": "The first FORMULA line describes Wolfdieter Lang’s coefficient array. Jianing Song’s comment asks for identities in this array.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The least admitted conductor is three. Conductor one and all even conductors lie outside the guard.",
+      "clause": "odd-conductors",
+      "conclusion": "Every admitted conductor must satisfy the entire leading-term and coefficient assertion.",
+      "definitions": "Lean uses natural oddness, and the second conductor is twice the natural number bound by the quantifier.",
+      "dependencies": "Mathlib supplies natural order and oddness. The pinned arithmetic setup derives the needed bounds under these guards.",
+      "hypotheses": "Oddness and the strict lower bound are the source guards. They allow conductors with repeated prime factors.",
+      "nonvacuity": "Conductors three, nine and fifteen supply prime, prime-power and squarefree composite inputs within the stated range.",
+      "quantifiers": "The outer universal quantifier covers every odd natural conductor strictly greater than one.",
+      "scope_and_credit": "Song’s July 2019 comment applies the same conductor range to the leading term and all listed coefficient consequences.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The pinned arithmetic setup gives a positive odd gap at most the common degree, so all target indices are nonnegative.",
+      "clause": "parameters-and-half-difference",
+      "conclusion": "The half-totient sequence gives the common degree, the radical quotient sequence gives the odd offset, and the Möbius function of the radical gives the sign. The half-difference subtracts the original polynomial from the doubled-conductor polynomial and uses rational scaling.",
+      "definitions": "These values are half the totient, the quotient by the squarefree radical, the sign from distinct-prime parity, and the rational half-difference in doubled-first order.",
+      "dependencies": "Mathlib provides the totient, radical, distinct-prime count and rational scaling. The pinned degree bridge and odd doubling identity give the common degree.",
+      "hypotheses": "For an odd conductor greater than one, the totient is even and the positive radical divides the conductor. Both natural quotients are exact.",
+      "nonvacuity": "The squarefree case has gap one, and the source’s conductor 225 has gap fifteen.",
+      "quantifiers": "For each admitted conductor, the four local values are used throughout the conjunction.",
+      "scope_and_credit": "The parameters and subtraction order follow Song’s dated conjecture, including the radical quotient on nonsquarefree inputs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Nonzeroness excludes the zero polynomial. Natural degree zero includes the nonzero constant case.",
+      "clause": "leading-term",
+      "conclusion": "Nonzeroness, exact natural degree and exact leading coefficient together identify exactly the source’s highest-degree term.",
+      "definitions": "The natural degree and leading coefficient are taken of the rational polynomial half-difference defined immediately above.",
+      "dependencies": "Mathlib supplies degree and leading coefficient. The pinned result proves all three requirements for the frozen half-difference.",
+      "hypotheses": "The gap stays within the common degree, and the prescribed sign is a nonzero power of minus one.",
+      "nonvacuity": "Conductor three gives a nonzero constant while conductor fifteen illustrates positive degree and leading coefficient one.",
+      "quantifiers": "The three leading-term components hold together for every conductor admitted by the outer guard.",
+      "scope_and_credit": "This is Song’s main conjectural assertion over the full odd-conductor domain of the dated comment.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Gap one gives an empty range. At larger gaps, every permitted offset still gives a nonnegative index.",
+      "clause": "earlier-odd-offsets",
+      "conclusion": "Each coefficient separately equals zero at every index in the source’s earlier odd-offset range.",
+      "definitions": "Each coefficient is taken at the common degree minus the offset, from the original conductor and its double respectively.",
+      "dependencies": "The pinned arithmetic setup supplies the bounds and oddness. The July 9 FORMULA identity changes the sign at odd offsets, so vanishing in the half-difference gives vanishing in both polynomials.",
+      "hypotheses": "The gap is positive and odd, so the offsets are the odd integers starting at one and ending two below the gap when the range is nonempty.",
+      "nonvacuity": "At conductor nine the gap is three and the earlier-offset range contains one, so this clause is substantive.",
+      "quantifiers": "The inner quantifier requires both equalities for every odd natural offset strictly below the gap at each admitted conductor.",
+      "scope_and_credit": "Song listed this vanishing as a consequence of the leading term, and the frozen conjunction explicitly includes it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identities apply when the earlier range is empty. When degree equals gap, both entries are constant coefficients.",
+      "clause": "first-odd-offset",
+      "conclusion": "The coefficient for the original conductor is the negative of the prescribed sign, and that for its double equals the prescribed sign.",
+      "definitions": "The coefficients come from the original and doubled polynomials at the same index, the common degree minus the gap.",
+      "dependencies": "Coefficient reflection makes the coefficient of the half-difference equal to the coefficient of the doubled-conductor polynomial at the odd radical quotient. The proved leading term supplies its value.",
+      "hypotheses": "The gap is odd and at most the common degree. The prescribed sign is either one or minus one.",
+      "nonvacuity": "Conductor three gives constant coefficients one and minus one respectively, with the prescribed sign equal to minus one.",
+      "quantifiers": "For every admitted conductor, the two signed identities hold at the offset equal to its gap.",
+      "scope_and_credit": "The two signed equalities are explicitly stated in Song’s comment and both are included in the registered proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "17415f225d8774c093fd323ccd46b382c42fb2adc74e7f9b6447cd1a99735426",
+  "repository": "lean4human/L4H-20261210-233237-956A-SongCosineMinimalPolynomialLeadingTerm",
+  "reviewer_operation": "site-review-w6UtJpZFMSc6nj8vd1S5yeooaCbghQgY9FO5YfqDZ7Q",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first OEIS FORMULA line defines the array and its monic minimal polynomials. Song’s July 11, 2019 comment gives the odd-conductor guards, the exact highest term, and conditional coefficient consequences. Under the same guards, the reflection identity in the July 9 FORMULA contribution turns the leading-term assertion into both earlier odd-offset zero identities and the two signed identities at the radical quotient. The frozen statement includes every one of these conclusions. The numerical examples illustrate the same assertion. Gary W. Adamson signed a separate conjecture about the parity of negative roots.",
+  "source_digest": "0f6ab6768540984ae425edd9411057e322fe988c3a39d67baa458ea90ef048b6",
+  "target_id": "proposition"
+}
