@@ -24,6 +24,30 @@
           "value": "这一命题确定奇数指标及其二倍指标的余弦最小多项式中首个非零的奇偏移系数，涵盖含重复素因子的指标。它给出两多项式之差的一半的精确次数与首项系数，并包含原猜想中全部系数推论。"
         }
       },
+      "review": {
+        "boundary_cases": "Conductor three gives a constant half-difference. Squarefree inputs give gap one and an empty earlier range. Conductors with repeated prime factors remain in scope.",
+        "correspondence": {
+          "conclusion": "The half-difference has the prescribed nonzero leading term. The two arrays vanish at every earlier odd offset and have the prescribed opposite signs at the gap.",
+          "correspondence": "The nonzero natural-degree and leading-coefficient assertion describes the same highest term as the source. Coefficient extraction uses the common degree and the same indices and signs as the dated comment.",
+          "definitions": "The target forms rational monic minimal polynomials of twice the real cosine at the two conductors. Totient, squarefree radical, distinct-prime count and coefficient extraction give the source parameters and array.",
+          "hypotheses": "The only hypothesis on the conductor is that it is an odd natural number greater than one. The vanishing conclusion requires odd natural offsets strictly below the radical quotient.",
+          "reviewer": "site-review-w6UtJpZFMSc6nj8vd1S5yeooaCbghQgY9FO5YfqDZ7Q",
+          "scope": "The target covers the full conjecture and its coefficient consequences. In the source the consequences follow from the leading-term assertion using coefficient reflection. Gary W. Adamson’s separately signed conjecture concerns parity of negative roots and a divisibility class.",
+          "source_statement": "The original question is Jianing Song’s conjecture in the July 11, 2019 comment of OEIS A232624, with its coefficient consequences and the coefficient array defined in the first FORMULA line."
+        },
+        "dependencies": "The target uses Mathlib. The pinned Trureturing proof establishes the common degree and the gap bounds and gives every leading-term and coefficient conclusion under the same guards.",
+        "domains": "Conductors and offsets are natural numbers, the cosine is real, and the minimal polynomials and their half-difference have rational coefficients.",
+        "evidence": {
+          "audit_sha256": "ec6851089ddca028976381aba277d031be3ac6e26579aa5bebe6e120ed8846bf",
+          "owner_pull_request": 1,
+          "proposal_sha256": "17415f225d8774c093fd323ccd46b382c42fb2adc74e7f9b6447cd1a99735426"
+        },
+        "nonvacuity": "Conductors three and nine satisfy the guards. At nine the radical quotient is three, so the guarded vanishing clause includes offset one.",
+        "preparer": "site-publication-626bd35680c3ad5ee4e1e67f6af788e4abffe231",
+        "reviewer": "site-review-w6UtJpZFMSc6nj8vd1S5yeooaCbghQgY9FO5YfqDZ7Q",
+        "source_sha256": "0f6ab6768540984ae425edd9411057e322fe988c3a39d67baa458ea90ef048b6",
+        "target_digest": "1c9f5d91f9b6c1064920a77b40db598a828e2a095a61f4b9ca2af9202989e3fb"
+      },
       "source": {
         "authors": [
           "Jianing Song"
@@ -34,7 +58,7 @@
         "revision": "626bd35680c3ad5ee4e1e67f6af788e4abffe231",
         "sha256": "0f6ab6768540984ae425edd9411057e322fe988c3a39d67baa458ea90ef048b6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1c9f5d91f9b6c1064920a77b40db598a828e2a095a61f4b9ca2af9202989e3fb"
     }
   }
